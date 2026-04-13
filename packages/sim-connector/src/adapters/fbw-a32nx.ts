@@ -12,7 +12,7 @@ export class FBWA32NXAdapter extends SimConnectA320Adapter {
     try {
       const [fcu, apuPanel] = await Promise.all([
         this.api.get(
-          "L:A32NX_AUTOTHRUST_STATUS",
+          "L:A32NX_FCU_ATHR_LIGHT_ON",
           "L:A32NX_FCU_AFS_DISPLAY_SPD_MACH_VALUE",
           "L:A32NX_FCU_AFS_DISPLAY_HDG_TRK_VALUE",
           "L:A32NX_FCU_AFS_DISPLAY_ALT_VALUE",
@@ -34,7 +34,7 @@ export class FBWA32NXAdapter extends SimConnectA320Adapter {
 
       const nextFcu = {
         ...this.state.fcu,
-        autoThrottleOn: readBooleanValue(fcu, "L:A32NX_AUTOTHRUST_STATUS") ?? this.state.fcu.autoThrottleOn,
+        autoThrottleOn: readBooleanValue(fcu, "L:A32NX_FCU_ATHR_LIGHT_ON") ?? this.state.fcu.autoThrottleOn,
         speedSelectedKnots:
           readNumberValue(fcu, "L:A32NX_FCU_AFS_DISPLAY_SPD_MACH_VALUE") ?? this.state.fcu.speedSelectedKnots,
         headingSelectedDegrees:
