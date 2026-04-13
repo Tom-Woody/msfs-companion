@@ -5,27 +5,25 @@ type SimSnapshot = Record<string, unknown>;
 
 export class FBWA32NXAdapter extends SimConnectA320Adapter {
   protected override async readStatePatch(): Promise<Partial<AircraftState> | null> {
-    const basePatch = await super.readStatePatch();
-
     if (!this.api || !this.connected) {
-      return basePatch;
+      return null;
     }
 
     try {
       const [fcu, apuPanel] = await Promise.all([
         this.api.get(
-          "L:A32NX_AUTOPILOT_1_ACTIVE",
-          "L:A32NX_AUTOPILOT_2_ACTIVE",
+          "L:A32NX_FCU_AP_1_LIGHT_ON",
+          "L:A32NX_FCU_AP_2_LIGHT_ON",
           "L:A32NX_AUTOTHRUST_STATUS",
-          "L:A32NX_AUTOPILOT_SPEED_SELECTED",
-          "L:A32NX_AUTOPILOT_HEADING_SELECTED",
-          "AUTOPILOT ALTITUDE LOCK VAR:3",
-          "L:A32NX_AUTOPILOT_VS_SELECTED",
-          "L:A32NX_FCU_SPD_MANAGED_DASHES",
-          "L:A32NX_FCU_HDG_MANAGED_DASHES",
-          "L:A32NX_FCU_ALT_MANAGED",
-          "L:A32NX_FCU_VS_MANAGED",
-          "L:A32NX_TRK_FPA_MODE_ACTIVE",
+          "L:A32NX_FCU_AFS_DISPLAY_SPD_MACH_VALUE",
+          "L:A32NX_FCU_AFS_DISPLAY_HDG_TRK_VALUE",
+          "L:A32NX_FCU_AFS_DISPLAY_ALT_VALUE",
+          "L:A32NX_FCU_AFS_DISPLAY_VS_FPA_VALUE",
+          "L:A32NX_FCU_AFS_DISPLAY_SPD_MACH_DASHES",
+          "L:A32NX_FCU_AFS_DISPLAY_HDG_TRK_DASHES",
+          "L:A32NX_FCU_AFS_DISPLAY_LVL_CH_MANAGED",
+          "L:A32NX_FCU_AFS_DISPLAY_VS_FPA_DASHES",
+          "L:A32NX_FCU_AFS_DISPLAY_TRK_FPA_MODE",
         ),
         this.api.get(
           "L:A32NX_OVHD_APU_MASTER_SW_PB_IS_ON",
@@ -38,29 +36,33 @@ export class FBWA32NXAdapter extends SimConnectA320Adapter {
 
       const nextFcu = {
         ...this.state.fcu,
-        ap1Engaged: readBooleanValue(fcu, "L:A32NX_AUTOPILOT_1_ACTIVE") ?? this.state.fcu.ap1Engaged,
-        ap2Engaged: readBooleanValue(fcu, "L:A32NX_AUTOPILOT_2_ACTIVE") ?? this.state.fcu.ap2Engaged,
+        ap1Engaged: readBooleanValue(fcu, "L:A32NX_FCU_AP_1_LIGHT_ON") ?? this.state.fcu.ap1Engaged,
+        ap2Engaged: readBooleanValue(fcu, "L:A32NX_FCU_AP_2_LIGHT_ON") ?? this.state.fcu.ap2Engaged,
         autoThrottleOn: readBooleanValue(fcu, "L:A32NX_AUTOTHRUST_STATUS") ?? this.state.fcu.autoThrottleOn,
         speedSelectedKnots:
-          readNumberValue(fcu, "L:A32NX_AUTOPILOT_SPEED_SELECTED") ?? this.state.fcu.speedSelectedKnots,
+          readNumberValue(fcu, "L:A32NX_FCU_AFS_DISPLAY_SPD_MACH_VALUE") ?? this.state.fcu.speedSelectedKnots,
         headingSelectedDegrees:
-          readNumberValue(fcu, "L:A32NX_AUTOPILOT_HEADING_SELECTED") ?? this.state.fcu.headingSelectedDegrees,
+          readNumberValue(fcu, "L:A32NX_FCU_AFS_DISPLAY_HDG_TRK_VALUE") ?? this.state.fcu.headingSelectedDegrees,
         altitudeSelectedFeet:
-          readNumberValue(fcu, "AUTOPILOT ALTITUDE LOCK VAR:3") ?? this.state.fcu.altitudeSelectedFeet,
+          readNumberValue(fcu, "L:A32NX_FCU_AFS_DISPLAY_ALT_VALUE") ?? this.state.fcu.altitudeSelectedFeet,
         verticalSpeedSelectedFpm:
-          readNumberValue(fcu, "L:A32NX_AUTOPILOT_VS_SELECTED") ?? this.state.fcu.verticalSpeedSelectedFpm,
-        speedMode: readBooleanValue(fcu, "L:A32NX_FCU_SPD_MANAGED_DASHES") ? "managed" : this.state.fcu.speedMode,
-        headingMode: readBooleanValue(fcu, "L:A32NX_FCU_HDG_MANAGED_DASHES")
+          readNumberValue(fcu, "L:A32NX_FCU_AFS_DISPLAY_VS_FPA_VALUE") ?? this.state.fcu.verticalSpeedSelectedFpm,
+        speedMode: readBooleanValue(fcu, "L:A32NX_FCU_AFS_DISPLAY_SPD_MACH_DASHES")
+          ? "managed"
+          : this.state.fcu.speedMode,
+        headingMode: readBooleanValue(fcu, "L:A32NX_FCU_AFS_DISPLAY_HDG_TRK_DASHES")
           ? "managed"
           : this.state.fcu.headingMode,
-        altitudeMode: readBooleanValue(fcu, "L:A32NX_FCU_ALT_MANAGED") ? "managed" : this.state.fcu.altitudeMode,
-        verticalSpeedMode: readBooleanValue(fcu, "L:A32NX_FCU_VS_MANAGED")
+        altitudeMode: readBooleanValue(fcu, "L:A32NX_FCU_AFS_DISPLAY_LVL_CH_MANAGED")
+          ? "managed"
+          : this.state.fcu.altitudeMode,
+        verticalSpeedMode: readBooleanValue(fcu, "L:A32NX_FCU_AFS_DISPLAY_VS_FPA_DASHES")
           ? "managed"
           : this.state.fcu.verticalSpeedMode,
-        headingDisplayMode: readBooleanValue(fcu, "L:A32NX_TRK_FPA_MODE_ACTIVE")
+        headingDisplayMode: readBooleanValue(fcu, "L:A32NX_FCU_AFS_DISPLAY_TRK_FPA_MODE")
           ? "trk"
           : this.state.fcu.headingDisplayMode,
-        verticalSpeedDisplayMode: readBooleanValue(fcu, "L:A32NX_TRK_FPA_MODE_ACTIVE")
+        verticalSpeedDisplayMode: readBooleanValue(fcu, "L:A32NX_FCU_AFS_DISPLAY_TRK_FPA_MODE")
           ? "fpa"
           : this.state.fcu.verticalSpeedDisplayMode,
       };
@@ -97,17 +99,14 @@ export class FBWA32NXAdapter extends SimConnectA320Adapter {
       }
 
       if (Object.keys(patch).length === 0) {
-        return basePatch;
+        return null;
       }
 
-      return {
-        ...basePatch,
-        ...patch,
-      };
+      return patch;
     } catch (error) {
       console.warn("Failed to read A32NX state.");
       console.warn(error);
-      return basePatch;
+      return null;
     }
   }
 

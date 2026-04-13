@@ -283,7 +283,7 @@ export class SimConnectA320Adapter implements SimConnectorAdapter {
           "COM ACTIVE FREQUENCY:1",
           "COM STANDBY FREQUENCY:1",
           "AUTOPILOT MASTER",
-          "AUTOPILOT FLIGHT DIRECTOR ACTIVE:1",
+          "AUTOPILOT FLIGHT DIRECTOR ACTIVE",
           "AUTOTHROTTLE ACTIVE",
         ),
         this.api.get("ELECTRICAL MASTER BATTERY", "APU SWITCH"),
