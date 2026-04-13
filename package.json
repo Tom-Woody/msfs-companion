@@ -1,0 +1,16 @@
+{
+  "name": "sim-companion",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev": "concurrently -n gateway,sim-connector,web -c blue,yellow,green \"pnpm --filter @sim/gateway dev\" \"pnpm --filter @sim/sim-connector dev\" \"pnpm --filter @sim/web dev\"",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "build": "pnpm -r --if-present build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "concurrently": "^9.0.1",
+    "typescript": "^5.8.3",
+    "tsx": "^4.19.2"
+  }
+}
