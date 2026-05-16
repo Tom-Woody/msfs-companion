@@ -1,0 +1,155 @@
+{
+  "Name": "FBW A32NX WebBridge",
+  "ConfigFiles": [
+    {
+      "Label": "FBW A32NX WebBridge",
+      "FileName": null,
+      "ReferenceOnly": false,
+      "EmbedContent": true,
+      "ConfigItems": [
+        {
+          "DeviceType": "-",
+          "DeviceName": null,
+          "GUID": "2d7f5f7a-8c6c-4e6a-9d8e-8f1b8d4c5d01",
+          "Active": true,
+          "Name": "Overhead - Battery 1",
+          "Type": "InputConfigItem",
+          "Controller": null
+        },
+        {
+          "DeviceType": "-",
+          "DeviceName": null,
+          "GUID": "2d7f5f7a-8c6c-4e6a-9d8e-8f1b8d4c5d02",
+          "Active": true,
+          "Name": "Overhead - Battery 2",
+          "Type": "InputConfigItem",
+          "Controller": null
+        },
+        {
+          "DeviceType": "-",
+          "DeviceName": null,
+          "GUID": "2d7f5f7a-8c6c-4e6a-9d8e-8f1b8d4c5d03",
+          "Active": true,
+          "Name": "Overhead - Bus Tie",
+          "Type": "InputConfigItem",
+          "Controller": null
+        },
+        {
+          "DeviceType": "-",
+          "DeviceName": null,
+          "GUID": "2d7f5f7a-8c6c-4e6a-9d8e-8f1b8d4c5d04",
+          "Active": true,
+          "Name": "Overhead - External Power",
+          "Type": "InputConfigItem",
+          "Controller": null
+        },
+        {
+          "DeviceType": "-",
+          "DeviceName": null,
+          "GUID": "2d7f5f7a-8c6c-4e6a-9d8e-8f1b8d4c5d05",
+          "Active": true,
+          "Name": "Overhead - IDG 1 Release",
+          "Type": "InputConfigItem",
+          "Controller": null
+        },
+        {
+          "DeviceType": "-",
+          "DeviceName": null,
+          "GUID": "2d7f5f7a-8c6c-4e6a-9d8e-8f1b8d4c5d06",
+          "Active": true,
+          "Name": "Overhead - IDG 2 Release",
+          "Type": "InputConfigItem",
+          "Controller": null
+        },
+        {
+          "DeviceType": "-",
+          "DeviceName": null,
+          "GUID": "2d7f5f7a-8c6c-4e6a-9d8e-8f1b8d4c5d07",
+          "Active": true,
+          "Name": "APU - Master",
+          "Type": "InputConfigItem",
+          "Controller": null
+        },
+        {
+          "DeviceType": "-",
+          "DeviceName": null,
+          "GUID": "2d7f5f7a-8c6c-4e6a-9d8e-8f1b8d4c5d08",
+          "Active": true,
+          "Name": "APU - Start",
+          "Type": "InputConfigItem",
+          "Controller": null
+        },
+        {
+          "DeviceType": "-",
+          "DeviceName": null,
+          "GUID": "2d7f5f7a-8c6c-4e6a-9d8e-8f1b8d4c5d09",
+          "Active": true,
+          "Name": "Fuel - Left Pumps",
+          "Type": "InputConfigItem",
+          "Controller": null
+        },
+        {
+          "DeviceType": "-",
+          "DeviceName": null,
+          "GUID": "2d7f5f7a-8c6c-4e6a-9d8e-8f1b8d4c5d0a",
+          "Active": true,
+          "Name": "Fuel - Center Pumps",
+          "Type": "InputConfigItem",
+          "Controller": null
+        },
+        {
+          "DeviceType": "-",
+          "DeviceName": null,
+          "GUID": "2d7f5f7a-8c6c-4e6a-9d8e-8f1b8d4c5d0b",
+          "Active": true,
+          "Name": "Fuel - Right Pumps",
+          "Type": "InputConfigItem",
+          "Controller": null
+        },
+        {
+          "DeviceType": "-",
+          "DeviceName": null,
+          "GUID": "2d7f5f7a-8c6c-4e6a-9d8e-8f1b8d4c5d0c",
+          "Active": true,
+          "Name": "Lights - Strobe",
+          "Type": "InputConfigItem",
+          "Controller": null
+        },
+        {
+          "DeviceType": "-",
+          "DeviceName": null,
+          "GUID": "2d7f5f7a-8c6c-4e6a-9d8e-8f1b8d4c5d0d",
+          "Active": true,
+          "Name": "Lights - Beacon",
+          "Type": "InputConfigItem",
+          "Controller": null
+        },
+        {
+          "DeviceType": "-",
+          "DeviceName": null,
+          "GUID": "2d7f5f7a-8c6c-4e6a-9d8e-8f1b8d4c5d0e",
+          "Active": true,
+          "Name": "Lights - Wing",
+          "Type": "InputConfigItem",
+          "Controller": null
+        },
+        {
+          "DeviceType": "-",
+          "DeviceName": null,
+          "GUID": "2d7f5f7a-8c6c-4e6a-9d8e-8f1b8d4c5d0f",
+          "Active": true,
+          "Name": "Lights - Landing",
+          "Type": "InputConfigItem",
+          "Controller": null
+        }
+      ]
+    }
+  ],
+  "Sim": "msfs",
+  "Aircraft": [],
+  "Features": {
+    "FSUIPC": false,
+    "ProSim": false
+  },
+  "_version": "0.9"
+}

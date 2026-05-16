@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<MobiflightConnector>
+  <!--
+    Starter MobiFlight config for the FBW A32NX bridge workflow.
+
+    This file intentionally starts empty so MobiFlight can open it cleanly.
+    Add your hardware-specific input and output configs in the MobiFlight UI,
+    then save it back out as your working aircraft profile.
+
+    Suggested first mappings:
+    - Overhead electrical: BAT 1, BAT 2, BUS TIE, EXT PWR, IDG 1, IDG 2
+    - APU: MASTER, START, GENERATOR AVAIL
+    - Fuel: pumps and valves
+    - Lights: strobe, beacon, wing, landing
+
+    The browser/WebSocket app keeps using the PC bridge and does not need to
+    know about this file directly.
+  -->
+  <outputs />
+  <inputs />
+</MobiflightConnector>

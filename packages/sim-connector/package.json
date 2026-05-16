@@ -1,0 +1,28 @@
+{
+  "name": "@sim/sim-connector",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "dependencies": {
+    "@sim/shared": "workspace:*",
+    "msfs-simconnect-api-wrapper": "^4.7.0",
+    "node-simconnect": "^4.0.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.12"
+  },
+  "scripts": {
+    "dev": "tsx watch src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json --noEmit"
+  }
+}
